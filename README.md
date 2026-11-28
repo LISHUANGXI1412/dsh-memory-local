@@ -1,5 +1,7 @@
 # dsh-memory-local
 
+> 如果这个插件帮到了你，欢迎给仓库点个 Star ⭐：https://github.com/LISHUANGXI1412/dsh-memory-local
+
 Local-only cross-session memory for DeepSeek Harness.
 
 Current version: `0.1.1`, published on npm as `dsh-memory-local`.

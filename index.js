@@ -20,7 +20,7 @@ function userText(messages) {
   return parts.join('\n').trim()
 }
 
-export function apply(ctx, config = {}) {
+export async function apply(ctx, config = {}) {
   const store = new MemoryStore(config.storeDir)
   const lastUser = new Map()
   const projectByAgent = new Map()
@@ -30,7 +30,9 @@ export function apply(ctx, config = {}) {
     ctx.tools.register(tool)
   }
 
-  ctx.plugin(MemoryRemoteService, { store })
+  // `await`: an activation failure (e.g. an incompatible typert protocol) must
+  // reject the plugin apply instead of silently leaving the RPC service absent.
+  await ctx.plugin(MemoryRemoteService, { store })
 
   ctx.on('agent/created', async ({ agent, signal }) => {
     let cwd = ''
